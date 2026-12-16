@@ -1,0 +1,75 @@
+# CAST-PR scene configuration (Cambridge Landmarks StMarysChurch).
+# Relative paths are relative to the repository root.
+output_path: results/cambridge/church
+seed: 0
+
+data:
+  source_path: data/cambridge/StMarysChurch
+  images: "processed"  # image folder, relative to source_path
+  resolution: 1  # 1, 2, 3, 4 or 8 divide the image size; -1 caps the width at 1600 pixels
+  test_list: dataset_test.txt  # relative to source_path; its other images are the training images
+  masks: processed/masks.pkl  # masks.pkl relative to source_path (object, sky and undistortion masks), or null
+  image_name_format: null  # null, or image names from the image's position in the COLMAP model
+  num_workers: 4
+
+model:
+  sh_degree: 3
+  feature_dim: 32  # per-Gaussian localisation feature
+  longest_edge: 640  # longest edge of rendered images
+  normalize_features: false  # L2-normalise Gaussian features before and after rendering
+
+aggregator:
+  version: 1
+
+construction:
+  iterations: 30000
+  save_iterations: [7000, 30000]
+  position_lr_init: 0.000016
+  position_lr_final: 0.0000016
+  position_lr_delay_mult: 0.01
+  position_lr_max_steps: 30000
+  sh_lr: 0.0025
+  opacity_lr: 0.05
+  scaling_lr: 0.001
+  rotation_lr: 0.001
+  feature_lr: 0.001
+  aggregator_lr: 0.001
+  percent_dense: 0.01
+  lambda_dssim: 0.2
+  densify_from_iter: 500
+  densify_until_iter: 15000
+  densification_interval: 100
+  densify_grad_threshold: 0.0004
+  opacity_reset_interval: 3000
+  min_opacity: 0.005
+  max_screen_size: 20
+
+landmarks:  # ULF-Loc landmark sampling
+  num_keypoints: 2048  # SuperPoint keypoints per training image
+  num_landmarks: 20000  # random Gaussians, each replaced by its most-voted neighbour
+  knn: 32
+  max_distance: 1.0  # pixels between a projected Gaussian and a keypoint for a vote
+
+localization:
+  sparse:  # ULF-Loc
+    topk: 1
+    threshold: 0.0
+    reprojection_error: 12.0
+    confidence: 0.99999
+    max_iterations: 100000
+    min_iterations: 1000
+  dense:
+    iters: 2
+    nms: 4
+    detect_num: 1024
+    lightglue_threshold: 0.01
+    temperature: 0.1
+    threshold: 0.0
+    reprojection_error: 12.0
+    confidence: 0.99999
+    max_iterations: 1000
+    min_iterations: 100
+  cached:
+    ace: data/coarse_poses/ace/cambridge/church.txt
+    glace: data/coarse_poses/glace/cambridge/church.txt
+    dfnet: data/coarse_poses/dfnet/cambridge/church.txt
