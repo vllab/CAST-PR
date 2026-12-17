@@ -7,19 +7,20 @@
   <style>
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
       background: #fafaf8;
       color: #202624;
       font-family: Inter, system-ui, sans-serif;
-      text-align: center;
     }
 
     main {
       width: calc(100% - 2.5rem);
       max-width: 54rem;
-      padding: 3rem 1.25rem;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem 5rem;
+    }
+
+    .masthead {
+      text-align: center;
     }
 
     h1 {
@@ -30,9 +31,56 @@
       text-wrap: balance;
     }
 
+    /* Keeps hyphenated names such as Feature-3DGS on one line. */
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    /* Inline-block items with balanced wrapping, so a long list breaks into even rows instead of 4 + 1. */
+    .authors,
+    .affiliations {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      text-wrap: balance;
+    }
+
+    .authors li,
+    .affiliations li {
+      display: inline-block;
+      margin: 0.1rem 0.65rem;
+    }
+
+    .authors {
+      margin-top: 1.5rem;
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .affiliations {
+      margin-top: 0.35rem;
+      color: #555e58;
+    }
+
+    .authors sup,
+    .affiliations sup {
+      font-size: 0.68em;
+      font-weight: 600;
+      color: #555e58;
+    }
+
+    .authors sup {
+      margin-left: 0.1em;
+    }
+
+    .affiliations sup {
+      margin-right: 0.15em;
+    }
+
     .venue {
-      margin: 0.75rem 0 2rem;
-      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin: 1.1rem 0 1.75rem;
+      font-size: clamp(1.25rem, 2.6vw, 1.5rem);
       font-weight: 600;
     }
 
@@ -225,48 +273,191 @@
       outline-offset: 2px;
     }
 
+    /* Content sections below the teaser. */
+    .section {
+      margin-top: 5rem;
+    }
+
+    .section h2 {
+      margin: 0 0 1.75rem;
+      font-size: clamp(1.6rem, 3.6vw, 2.1rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      text-align: center;
+    }
+
+    .section h2::after {
+      content: "";
+      display: block;
+      width: 2.5rem;
+      height: 3px;
+      margin: 0.7rem auto 0;
+      border-radius: 2px;
+      background: #202624;
+    }
+
+    .section h3 {
+      margin: 3.25rem 0 1.1rem;
+      font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      text-align: center;
+    }
+
+    .section h2 + h3 {
+      margin-top: 0;
+    }
+
+    .prose {
+      max-width: 42rem;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .prose p {
+      margin: 0;
+    }
+
+    /* Figures sit on white cards; wide ones keep a minimum width and scroll sideways on narrow screens. */
+    .figure {
+      margin: 2rem 0 0;
+    }
+
+    .figure-card {
+      overflow-x: auto;
+      padding: clamp(0.5rem, 2vw, 1.25rem);
+      border-radius: 0.5rem;
+      background: #fff;
+      box-shadow: 0 0 0 1px #dde2de, 0 1px 3px rgb(32 38 36 / 0.06);
+    }
+
+    .figure-card img {
+      display: block;
+      width: 100%;
+      min-width: var(--min, 0);
+      height: auto;
+    }
+
+    /* BibTeX block with a copy button. */
+    .bibtex {
+      overflow: hidden;
+      border-radius: 0.5rem;
+      background: #fff;
+      box-shadow: 0 0 0 1px #dde2de, 0 1px 3px rgb(32 38 36 / 0.06);
+    }
+
+    .bibtex-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.45rem 0.55rem 0.45rem 1.25rem;
+      border-bottom: 1px solid #e6e9e6;
+      background: #f4f6f4;
+      color: #555e58;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .bibtex-status {
+      margin-left: auto;
+      font-weight: 500;
+    }
+
+    .copy-button {
+      padding: 0.3rem 0.85rem;
+      border: 1px solid #ccd2ce;
+      border-radius: 0.4rem;
+      background: #fff;
+      color: #202624;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .copy-button[hidden] {
+      display: none;
+    }
+
+    .copy-button:hover,
+    .copy-button:focus-visible {
+      border-color: #202624;
+      background: #edf0ed;
+    }
+
+    .bibtex pre {
+      margin: 0;
+      padding: 1.1rem 1.25rem 1.25rem;
+      overflow-x: auto;
+      font: 0.85rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, "Source Code Pro", monospace;
+      tab-size: 4;
+    }
+
     @media (max-width: 40rem) {
       .field-legend {
         font-size: 0.8rem;
+      }
+
+      .section {
+        margin-top: 3.75rem;
+      }
+
+      .prose {
+        font-size: 1rem;
       }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>CAST-PR: Camera-Aware Scene Tokens for Pose Refinement</h1>
-    <p class="venue">ACCV 2026 Poster</p>
-    <!-- arXiv mark from Simple Icons. PDF and GitHub icons from Font Awesome Free 6.7.2,
-         copyright 2024 Fonticons, Inc., licensed under https://creativecommons.org/licenses/by/4.0/. -->
-    <div class="resources" role="group" aria-label="Project resources">
-      <!-- ArXiv button hidden until the preprint is available.
-      <button type="button" disabled>
-        <span class="resource-label">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/>
-          </svg>
-          ArXiv
-        </span>
-        <small>Available Soon</small>
-      </button>
-      -->
-      <a href="https://openaccess.thecvf.com/content/ACCV2026/papers/Selwyn_The_Camera-Aware_Scene_Tokens_for_Pose_Refinement_ACCV_2026_paper.pdf">
-        <span class="resource-label">
-          <svg viewBox="0 0 512 512" aria-hidden="true">
-            <path d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 144-208 0c-35.3 0-64 28.7-64 64l0 144-48 0c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128zM176 352l32 0c30.9 0 56 25.1 56 56s-25.1 56-56 56l-16 0 0 32c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-48 0-80c0-8.8 7.2-16 16-16zm32 80c13.3 0 24-10.7 24-24s-10.7-24-24-24l-16 0 0 48 16 0zm96-80l32 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-32 0c-8.8 0-16-7.2-16-16l0-128c0-8.8 7.2-16 16-16zm32 128c8.8 0 16-7.2 16-16l0-64c0-8.8-7.2-16-16-16l-16 0 0 96 16 0zm80-112c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 32 32 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 48c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-64 0-64z"/>
-          </svg>
-          Paper
-        </span>
-      </a>
-      <a href="https://github.com/vllab/CAST-PR">
-        <span class="resource-label">
-          <svg viewBox="0 0 496 512" aria-hidden="true">
-            <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
-          </svg>
-          Code
-        </span>
-      </a>
-    </div>
+    <header class="masthead">
+      <h1><span class="nowrap">CAST-PR:</span> <span class="nowrap">Camera-Aware</span> Scene Tokens for Pose Refinement</h1>
+      <ul class="authors" aria-label="Authors">
+        <li>Kent Selwyn The<sup>1</sup></li>
+        <li>Hang-Hsi Chen<sup>1</sup></li>
+        <li>Koichi Ito<sup>2</sup></li>
+        <li>Hwann-Tzong Chen<sup>1,3</sup></li>
+        <li>Takafumi Aoki<sup>2</sup></li>
+      </ul>
+      <ul class="affiliations" aria-label="Affiliations">
+        <li><sup>1</sup>National Tsing Hua University</li>
+        <li><sup>2</sup>Tohoku University</li>
+        <li><sup>3</sup>Aeolus Robotics</li>
+      </ul>
+      <p class="venue">ACCV 2026 Poster</p>
+      <!-- arXiv mark from Simple Icons. PDF and GitHub icons from Font Awesome Free 6.7.2,
+           copyright 2024 Fonticons, Inc., licensed under https://creativecommons.org/licenses/by/4.0/. -->
+      <div class="resources" role="group" aria-label="Project resources">
+        <!-- ArXiv button hidden until the preprint is available.
+        <button type="button" disabled>
+          <span class="resource-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/>
+            </svg>
+            ArXiv
+          </span>
+          <small>Available Soon</small>
+        </button>
+        -->
+        <a href="https://openaccess.thecvf.com/content/ACCV2026/papers/Selwyn_The_Camera-Aware_Scene_Tokens_for_Pose_Refinement_ACCV_2026_paper.pdf">
+          <span class="resource-label">
+            <svg viewBox="0 0 512 512" aria-hidden="true">
+              <path d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 144-208 0c-35.3 0-64 28.7-64 64l0 144-48 0c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128zM176 352l32 0c30.9 0 56 25.1 56 56s-25.1 56-56 56l-16 0 0 32c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-48 0-80c0-8.8 7.2-16 16-16zm32 80c13.3 0 24-10.7 24-24s-10.7-24-24-24l-16 0 0 48 16 0zm96-80l32 0c26.5 0 48 21.5 48 48l0 64c0 26.5-21.5 48-48 48l-32 0c-8.8 0-16-7.2-16-16l0-128c0-8.8 7.2-16 16-16zm32 128c8.8 0 16-7.2 16-16l0-64c0-8.8-7.2-16-16-16l-16 0 0 96 16 0zm80-112c0-8.8 7.2-16 16-16l48 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 32 32 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-32 0 0 48c0 8.8-7.2 16-16 16s-16-7.2-16-16l0-64 0-64z"/>
+            </svg>
+            Paper
+          </span>
+        </a>
+        <a href="https://github.com/vllab/CAST-PR">
+          <span class="resource-label">
+            <svg viewBox="0 0 496 512" aria-hidden="true">
+              <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+            </svg>
+            Code
+          </span>
+        </a>
+      </div>
+    </header>
 
     <figure class="field-slider">
       <div class="field-frame">
@@ -308,6 +499,102 @@
         <span class="legend-kpt">Keypoint Score Field</span>
       </div>
     </figure>
+
+    <!-- The .web.svg figures are copies of the PowerPoint exports with a CMU Serif Bold subset embedded,
+         because their labels are placed for that font's metrics. -->
+    <figure class="figure">
+      <div class="figure-card" style="--min: 38rem">
+        <img src="assets/HTML/slider/teaser.web.svg" width="1299" height="380" decoding="async"
+             alt="A query image with its descriptor and keypoint-score maps, beside the render at the initial ACE pose (729 cm and 5.39 degrees of error) and at the pose refined by CAST-PR (8.73 cm and 0.95 degrees)">
+      </div>
+    </figure>
+
+    <section class="section" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <div class="prose">
+        <p>
+          Visual localization methods increasingly adopt render-and-compare pipelines based on 3D Gaussian Splatting,
+          where <span class="nowrap">Feature-3DGS</span> maps render local descriptors from novel views for dense
+          <span class="nowrap">2D-2D</span> matching and pose refinement. However, existing methods primarily focus on
+          descriptor rendering, while keypoint modeling is largely overlooked. Matching often relies on aggressively
+          downsampled feature maps, sacrificing fidelity needed for accurate refinement. Moreover, directly rendering
+          keypoint score maps from <span class="nowrap">Feature-3DGS</span> produces unreliable predictions. To this
+          end, we propose <strong class="nowrap">CAST-PR</strong>, a camera-aware pose refinement framework that
+          augments <span class="nowrap">Feature-3DGS</span> with a lightweight aggregator module. Conditioned on
+          learnable global scene tokens and a pose-dependent camera token, the aggregator transforms compact rendered
+          Gaussian features into view-aware local descriptors and keypoint scores. This formulation mitigates
+          imperfections in the rendered representation and produces outputs compatible with an off-the-shelf sparse
+          matcher with patch-level refinement, enabling accurate and effective <span class="nowrap">2D-2D</span>
+          correspondence estimation between query images and rendered reference views. On all benchmarks, <strong
+          class="nowrap">CAST-PR</strong> consistently improves initial poses, even from weak initializations,
+          achieving 9.3%, 2.4%, 11%, and 14% reductions in average median translation error relative to the
+          state-of-the-art, in Cambridge Landmarks, Aachen Day-Night, MARS, and Indoor-6, respectively.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+
+      <h3>Map Construction</h3>
+      <figure class="figure">
+        <div class="figure-card" style="--min: 34rem">
+          <img src="assets/HTML/algorithm/construction.webp" width="2200" height="770" loading="lazy" decoding="async"
+               alt="Map construction diagram: 3D Gaussians with colour and feature components pass through N-dimensional rasterization; the Aggregator Module, fed global tokens and a camera token, predicts descriptors and keypoint scores that are trained against a feature extractor's output">
+        </div>
+      </figure>
+
+      <h3>Why introduce tokens?</h3>
+      <figure class="figure">
+        <div class="figure-card" style="--min: 32rem">
+          <img src="assets/HTML/algorithm/significance.web.svg" width="978" height="172" loading="lazy" decoding="async"
+               alt="For one query image, maps rendered by direct rasterization, by the Aggregator without tokens and by the Aggregator with tokens, each with an enlarged inset of the same window">
+        </div>
+      </figure>
+
+      <h3>Pose Refinement</h3>
+      <figure class="figure">
+        <div class="figure-card" style="--min: 44rem">
+          <img src="assets/HTML/algorithm/pose_refinement.webp" width="2600" height="1504" loading="lazy" decoding="async"
+               alt="Pose refinement diagram: depth and features rendered at the initial pose feed the Aggregator Module; its descriptors and keypoint scores are matched to the query image with LightGlue on sparse keypoints, refined with patch-level mutual-nearest-neighbour matching, and passed to PnP-RANSAC for the refined pose">
+        </div>
+      </figure>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <figure class="figure">
+        <div class="figure-card" style="--min: 36rem">
+          <img src="assets/HTML/result/results.webp" width="2200" height="600" loading="lazy" decoding="async"
+               alt="Six examples of initial poses from ACE and ULF-Loc and the poses after refinement, each shown as the query and the render stitched along the diagonal, labelled with translation and rotation errors">
+        </div>
+      </figure>
+      <figure class="figure">
+        <div class="figure-card" style="--min: 40rem">
+          <img src="assets/HTML/result/results.svg" width="1728" height="1008" loading="lazy" decoding="async"
+               alt="Dot plots of translation and rotation errors, on log axes, for initial poses and after refinement by GS-CPR, ULF-Loc and CAST-PR on 7-Scenes, Cambridge, Aachen Day-Night, MARS and Indoor-6, with STD-Loc and RAP-Ref as standalone comparisons">
+        </div>
+      </figure>
+    </section>
+
+    <section class="section" id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citation</h2>
+      <div class="bibtex">
+        <div class="bibtex-bar">
+          <span>BibTeX</span>
+          <span class="bibtex-status" role="status"></span>
+          <button type="button" class="copy-button" data-copy="bibtex" hidden>Copy</button>
+        </div>
+        <pre><code id="bibtex">@InProceedings{The_2026_ACCV,
+    author    = {The, Kent Selwyn and Chen, Hang-Hsi and Ito, Koichi and Chen, Hwann-Tzong and Aoki, Takafumi},
+    title     = {Camera-Aware Scene Tokens for Pose Refinement},
+    booktitle = {Proceedings of the Asian Conference on Computer Vision (ACCV)},
+    month     = {December},
+    year      = {2026},
+    pages     = {1135-1153}
+}</code></pre>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -480,6 +767,37 @@
       new ResizeObserver(measure).observe(frame);
       measure();
       document.fonts?.ready.then(measure); // label widths change if the font arrives late
+    })();
+
+    // BibTeX copy button: the Clipboard API where allowed, otherwise select the text and fall back to execCommand.
+    (() => {
+      const button = document.querySelector('.copy-button');
+      if (!button) return;
+      const source = document.getElementById(button.dataset.copy);
+      const status = button.parentElement.querySelector('.bibtex-status');
+      let timer = 0;
+
+      button.addEventListener('click', async () => {
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          copied = true;
+        } catch {
+          const selection = getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          try {
+            copied = document.execCommand('copy');
+          } catch {}
+          if (copied) selection.removeAllRanges(); // otherwise leave it selected for a manual copy
+        }
+        status.textContent = copied ? 'Copied to clipboard' : 'Selected; copy it with your keyboard';
+        clearTimeout(timer);
+        timer = setTimeout(() => (status.textContent = ''), 2500);
+      });
+      button.hidden = false;
     })();
   </script>
 </body>
