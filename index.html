@@ -17,6 +17,7 @@
     }
 
     main {
+      width: calc(100% - 2.5rem);
       max-width: 54rem;
       padding: 3rem 1.25rem;
     }
@@ -83,6 +84,152 @@
       height: 1.35rem;
       fill: currentColor;
     }
+
+    /* Three-way field comparison: --a and --b are the two divider positions. */
+    .field-slider {
+      --a: 33.333%;
+      --b: 66.667%;
+      --knob: 2.25rem;
+      margin: 2.5rem 0 0;
+    }
+
+    .field-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      cursor: ew-resize;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .field-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 0 1px #ccd2ce;
+    }
+
+    .field-layer {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+    }
+
+    .field-layer img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .field-desc {
+      clip-path: inset(0 calc(100% - var(--a)) 0 0);
+    }
+
+    .field-kpt {
+      clip-path: inset(0 0 0 var(--b));
+    }
+
+    /* Labels sit centred under their regions; the script moves them apart when they would collide. */
+    .field-legend {
+      position: relative;
+      height: 1.5em;
+      margin-top: 0.85rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .field-legend span {
+      position: absolute;
+      top: 0;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+
+    .field-legend .legend-desc {
+      left: calc(var(--a) / 2);
+    }
+
+    .field-legend .legend-rgb {
+      left: calc((var(--a) + var(--b)) / 2);
+    }
+
+    .field-legend .legend-kpt {
+      left: calc((var(--b) + 100%) / 2);
+    }
+
+    .field-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: var(--knob);
+      margin-left: calc(var(--knob) / -2);
+      display: grid;
+      place-items: center;
+      outline: none;
+    }
+
+    .field-handle[hidden] {
+      display: none;
+    }
+
+    .field-handle[data-handle="a"] {
+      left: var(--a);
+    }
+
+    .field-handle[data-handle="b"] {
+      left: var(--b);
+    }
+
+    .field-handle::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      margin-left: -1px;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgb(32 38 36 / 0.35);
+    }
+
+    .field-knob {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: var(--knob);
+      height: var(--knob);
+      box-sizing: border-box;
+      border: 1px solid #ccd2ce;
+      border-radius: 50%;
+      background: #fff;
+      color: #202624;
+      box-shadow: 0 1px 4px rgb(32 38 36 / 0.3);
+    }
+
+    .field-knob svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+
+    .field-handle:hover .field-knob,
+    .field-handle.is-dragging .field-knob {
+      border-color: #202624;
+      background: #edf0ed;
+    }
+
+    .field-handle:focus-visible .field-knob {
+      outline: 2px solid #202624;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 40rem) {
+      .field-legend {
+        font-size: 0.8rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -120,6 +267,220 @@
         </span>
       </a>
     </div>
+
+    <figure class="field-slider">
+      <div class="field-frame">
+        <div class="field-stage">
+          <div class="field-layer field-rgb">
+            <img src="assets/HTML/slider/view_rgb.png" width="1280" height="720" decoding="async" draggable="false"
+                 alt="Radiance field rendered from a novel view of the scene">
+          </div>
+          <div class="field-layer field-desc">
+            <img src="assets/HTML/slider/view_desc.png" width="1280" height="720" decoding="async" draggable="false"
+                 alt="Descriptor field rendered from the same view">
+          </div>
+          <div class="field-layer field-kpt">
+            <img src="assets/HTML/slider/view_kpt.png" width="1280" height="720" decoding="async" draggable="false"
+                 alt="Keypoint score field rendered from the same view">
+          </div>
+        </div>
+        <!-- Handles stay hidden without JavaScript; the CSS defaults still show a static three-way split. -->
+        <div class="field-handle" data-handle="a" role="slider" tabindex="0" hidden
+             aria-label="Divider between Descriptor Field and Radiance Field" aria-orientation="horizontal">
+          <span class="field-knob" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>
+            </svg>
+          </span>
+        </div>
+        <div class="field-handle" data-handle="b" role="slider" tabindex="0" hidden
+             aria-label="Divider between Radiance Field and Keypoint Score Field" aria-orientation="horizontal">
+          <span class="field-knob" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div class="field-legend">
+        <span class="legend-desc">Descriptor Field</span>
+        <span class="legend-rgb">Radiance Field</span>
+        <span class="legend-kpt">Keypoint Score Field</span>
+      </div>
+    </figure>
   </main>
+
+  <script>
+    (() => {
+      const frame = document.querySelector('.field-frame');
+      if (!frame) return;
+
+      const slider = frame.closest('.field-slider');
+      const keys = ['a', 'b'];
+      const handles = {
+        a: frame.querySelector('[data-handle="a"]'),
+        b: frame.querySelector('[data-handle="b"]'),
+      };
+      const pos = { a: 100 / 3, b: 200 / 3 }; // percent of the frame width
+      let gap = 0; // one knob width in percent, so the knobs never overlap
+      let drag = null; // { key, pointerId, offset }
+
+      const legend = slider.querySelector('.field-legend');
+      const labels = [...legend.children]; // left to right: descriptor, radiance, keypoint
+      const LABEL_SPACING = 12; // px kept free between neighbouring labels
+      let labelWidths = [];
+
+      const clamp = (value, lo, hi) => Math.min(Math.max(value, lo), hi);
+
+      // Each handle's travel range: a can never reach past b, and b never before a.
+      const limits = (key) => (key === 'a' ? [0, pos.b - gap] : [pos.a + gap, 100]);
+
+      // Measure each label at the stylesheet's font size; shrink the legend only if all three can't fit in one row.
+      function measureLabels() {
+        legend.style.fontSize = '';
+        const room = frame.clientWidth - LABEL_SPACING * (labels.length - 1);
+        const widthOf = (label) => label.getBoundingClientRect().width;
+        const natural = labels.reduce((sum, label) => sum + widthOf(label), 0);
+        if (natural > room && room > 0) {
+          const fontSize = parseFloat(getComputedStyle(legend).fontSize);
+          legend.style.fontSize = `${Math.floor(fontSize * (room / natural) * 10) / 10}px`;
+        }
+        labelWidths = labels.map(widthOf);
+      }
+
+      // Collision handling: put each label as close as possible to its region's centre without overlaps.
+      // Subtracting the room taken by the labels before it turns "no overlap" into "non-decreasing",
+      // so pool-adjacent-violators gives the least-squares placement; clamping keeps the row inside the frame.
+      function layoutLabels() {
+        const width = frame.clientWidth;
+        const centres = [pos.a / 2, (pos.a + pos.b) / 2, (pos.b + 100) / 2].map((p) => (p / 100) * width);
+        const before = [];
+        let used = 0;
+        for (const w of labelWidths) {
+          before.push(used);
+          used += w + LABEL_SPACING;
+        }
+        const maxStart = Math.max(0, width - (used - LABEL_SPACING));
+
+        const blocks = [];
+        centres.forEach((centre, i) => {
+          blocks.push({ sum: centre - labelWidths[i] / 2 - before[i], count: 1 });
+          while (blocks.length > 1) {
+            const last = blocks[blocks.length - 1];
+            const prev = blocks[blocks.length - 2];
+            if (prev.sum / prev.count <= last.sum / last.count) break;
+            prev.sum += last.sum;
+            prev.count += last.count;
+            blocks.pop();
+          }
+        });
+
+        let i = 0;
+        for (const block of blocks) {
+          const start = clamp(block.sum / block.count, 0, maxStart);
+          for (let k = 0; k < block.count; k++, i++) {
+            labels[i].style.left = `${start + before[i] + labelWidths[i] / 2}px`;
+          }
+        }
+      }
+
+      function render() {
+        slider.style.setProperty('--a', `${pos.a}%`);
+        slider.style.setProperty('--b', `${pos.b}%`);
+        layoutLabels();
+        for (const key of keys) {
+          const [lo, hi] = limits(key);
+          const value = Math.round(pos[key]);
+          handles[key].setAttribute('aria-valuemin', Math.round(lo));
+          handles[key].setAttribute('aria-valuemax', Math.round(hi));
+          handles[key].setAttribute('aria-valuenow', value);
+          handles[key].setAttribute('aria-valuetext', `${value}% from the left edge`);
+        }
+      }
+
+      function set(key, value) {
+        const [lo, hi] = limits(key);
+        pos[key] = clamp(value, lo, hi);
+        render();
+      }
+
+      function measure() {
+        const width = frame.clientWidth;
+        gap = width ? (handles.a.offsetWidth / width) * 100 : 0;
+        measureLabels();
+        // A narrower frame makes the knobs relatively wider: spread them apart around their midpoint.
+        if (pos.b - pos.a < gap) {
+          const mid = (pos.a + pos.b) / 2;
+          pos.a = clamp(mid - gap / 2, 0, 100 - gap);
+          pos.b = pos.a + gap;
+        }
+        render();
+      }
+
+      const percentAt = (clientX) => {
+        const rect = frame.getBoundingClientRect();
+        return ((clientX - rect.left) / rect.width) * 100;
+      };
+
+      frame.addEventListener('pointerdown', (event) => {
+        if (drag || event.button !== 0) return;
+        const x = percentAt(event.clientX);
+        const grabbed = event.target.closest('.field-handle');
+        const key = grabbed
+          ? grabbed.dataset.handle
+          : Math.abs(x - pos.a) <= Math.abs(x - pos.b) ? 'a' : 'b';
+        // Grabbing a knob off-centre should not make it jump under the pointer.
+        drag = { key, pointerId: event.pointerId, offset: grabbed ? x - pos[key] : 0 };
+        frame.setPointerCapture(event.pointerId);
+        handles[key].classList.add('is-dragging');
+        handles[key].focus({ preventScroll: true });
+        // On touch, wait for a horizontal move or a tap so a vertical page scroll doesn't move a handle.
+        if (event.pointerType !== 'touch') set(key, x - drag.offset);
+      });
+
+      frame.addEventListener('pointermove', (event) => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        set(drag.key, percentAt(event.clientX) - drag.offset);
+      });
+
+      const endDrag = (event) => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        if (event.type === 'pointerup') set(drag.key, percentAt(event.clientX) - drag.offset);
+        handles[drag.key].classList.remove('is-dragging');
+        drag = null;
+      };
+      frame.addEventListener('pointerup', endDrag);
+      frame.addEventListener('pointercancel', endDrag);
+      frame.addEventListener('lostpointercapture', endDrag);
+
+      // Keep the mouse's default focus handling from moving focus away from the handle grabbed above.
+      frame.addEventListener('mousedown', (event) => event.preventDefault());
+
+      for (const key of keys) {
+        handles[key].addEventListener('keydown', (event) => {
+          const step = event.shiftKey ? 10 : 1;
+          const [lo, hi] = limits(key);
+          const moves = {
+            ArrowLeft: pos[key] - step,
+            ArrowDown: pos[key] - step,
+            ArrowRight: pos[key] + step,
+            ArrowUp: pos[key] + step,
+            PageDown: pos[key] - 10,
+            PageUp: pos[key] + 10,
+            Home: lo,
+            End: hi,
+          };
+          if (!(event.key in moves)) return;
+          event.preventDefault();
+          set(key, moves[event.key]);
+        });
+        handles[key].hidden = false;
+      }
+
+      new ResizeObserver(measure).observe(frame);
+      measure();
+      document.fonts?.ready.then(measure); // label widths change if the font arrives late
+    })();
+  </script>
 </body>
 </html>

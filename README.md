@@ -1,7 +1,6 @@
 # **CAST-PR: Camera-Aware Scene Tokens for Pose Refinement**
 
-![CAST-PR Teaser (ACCV 2026)](./assets/teaser.png)
-![CAST-PR Teaser Legend (ACCV 2026)](./assets/teaser_legend.png)
+![CAST-PR Teaser (ACCV 2026)](./assets/teaser.svg)
 
 ## Map Construction
 
