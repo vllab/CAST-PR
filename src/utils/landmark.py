@@ -11,7 +11,7 @@ from tqdm import tqdm
 from src.datasets.base import camera_loader
 from src.models.gaussians.gaussian_renderer import render_visibility
 from src.utils.graphics import intrinsics
-from src.utils.image import mask_query, resize_mask
+from src.utils.image import mask_image, resize_mask
 
 
 def project(xyz: torch.Tensor, w2c: torch.Tensor, K: torch.Tensor) -> tuple:
@@ -50,7 +50,7 @@ def vote_keypoints(gaussians, loader: DataLoader, superpoint, max_distance: floa
 
         image = camera.image.cuda()
         if camera.mask is not None:
-            image = mask_query(image, camera.mask.cuda(), camera.sky.cuda())
+            image = mask_image(image, camera.mask.cuda(), camera.sky.cuda())
         keypoints = superpoint.detect(image[None])["keypoints"]
         near_keypoint = keypoint_neighbourhood(keypoints, width, height, max_distance)
 

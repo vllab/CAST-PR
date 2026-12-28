@@ -22,7 +22,7 @@ aggregator:
   version: 1
 
 construction:
-  iterations: 30000
+  iterations: 60000
   save_iterations: [7000, 30000]
   position_lr_init: 0.000016
   position_lr_final: 0.0000016
@@ -32,8 +32,8 @@ construction:
   opacity_lr: 0.05
   scaling_lr: 0.001
   rotation_lr: 0.001
-  feature_lr: 0.001
-  aggregator_lr: 0.001
+  feature_lr: 0.0005
+  aggregator_lr: 0.0005
   percent_dense: 0.01
   lambda_dssim: 0.2
   densify_from_iter: 500

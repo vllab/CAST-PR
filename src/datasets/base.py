@@ -64,8 +64,9 @@ class ColmapDataset(Dataset):
 
     data config keys:
         source_path, images (image folder relative to source_path), resolution, test_list (relative to
-        source_path), masks (masks.pkl relative to source_path, or null), image_name_format (null, or a format
-        string giving image names from the image's position in the COLMAP model), num_workers.
+        source_path), masks (masks.pkl relative to source_path, or null; loaded for the train split only),
+        image_name_format (null, or a format string giving image names from the image's position in the COLMAP
+        model), num_workers.
     """
 
     def __init__(self, cfg, split: str):
@@ -99,10 +100,11 @@ class ColmapDataset(Dataset):
         if not self.entries:
             raise RuntimeError(f"No {split} images in {cfg.source_path}.")
 
+        # Masks only serve construction and landmark sampling: test (query) images are localised unmasked.
         # The masks of the split live in one shared-memory buffer: DataLoader workers hand out views of it instead of
         # copying every mask they load into shared memory of their own.
         self.masks = None
-        if cfg.masks is not None:
+        if cfg.masks is not None and split == "train":
             masks = load_masks(os.path.join(cfg.source_path, cfg.masks))
             self.masks, self.mask_index = pack_masks([masks[entry.name] for entry in self.entries])
 

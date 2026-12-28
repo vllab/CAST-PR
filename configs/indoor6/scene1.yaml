@@ -1,7 +1,7 @@
 # CAST-PR scene configuration (Indoor-6 scene1).
 # Relative paths are relative to the repository root.
 output_path: results/indoor6/scene1
-seed: 0
+seed: 2
 
 data:
   source_path: data/indoor6/raw/scene1

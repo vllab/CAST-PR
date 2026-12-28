@@ -67,7 +67,7 @@ def resize_mask(mask: torch.Tensor, height: int, width: int) -> torch.Tensor:
     return resized[0] > 0.5
 
 
-def mask_query(image: torch.Tensor, mask: torch.Tensor, sky: torch.Tensor) -> torch.Tensor:
+def mask_image(image: torch.Tensor, mask: torch.Tensor, sky: torch.Tensor) -> torch.Tensor:
     """Zero the masked-out (dynamic objects, undistortion border) and sky pixels of a (3, H, W) image."""
     height, width = image.shape[-2:]
     keep = resize_mask(mask, height, width) & resize_mask(sky, height, width)

@@ -23,7 +23,6 @@ from src.models.map import Map
 from src.utils.config import load_config, save_config
 from src.utils.general import seed_everything
 from src.utils.graphics import qvec_tvec_from_w2c
-from src.utils.image import mask_query
 from src.utils.localization import pose_error, summarize
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -118,10 +117,7 @@ def main():
 
     results = []
     for camera in tqdm(loader, desc=f"Localization ({args.estimator})"):
-        image = camera.image.cuda()
-        if camera.mask is not None:
-            image = mask_query(image, camera.mask.cuda(), camera.sky.cuda())
-        prediction = castpr(image, camera.fovx, camera.fovy, camera.name)
+        prediction = castpr(camera.image.cuda(), camera.fovx, camera.fovy, camera.name)
 
         gt_w2c = camera.w2c.numpy()
         result = {"name": camera.name, "gt_pose_w2c": gt_w2c}
